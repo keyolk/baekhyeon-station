@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>백현마이스역 현황판</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root {
     --bg: #f4f3ee; --card: #ffffff; --ink: #1d1d1b; --muted: #6b6a64; --line: #e3e1da; --soft: #efeee8;
@@ -333,12 +334,172 @@
   ol.hist .dt { display: block; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
   ol.hist a { font-size: 12.5px; }
   @media (max-width: 640px) { .intro-grid, .firms { grid-template-columns: 1fr; } }
+
+  /* ══ editorial restyle (2026-11-28) ══
+     Structure comes from whitespace, type scale and hairlines, not boxes.
+     Nested bordered cards read as clutter, so containers are flattened here and
+     emphasis uses a left rule instead of a tinted bubble. Only controls the
+     reader presses (chips, filters, steps, copy button) keep a visible outline. */
+  :root { --bg: #fbfaf7; --card: #fbfaf7; --line: #e4e1d9; --soft: #f1efe9; --shadow: none; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #151513; --card: #151513; --line: #33322e; --soft: #22221f; } }
+  :root[data-theme="dark"] { --bg: #151513; --card: #151513; --line: #33322e; --soft: #22221f; }
+  body { font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 16.5px; line-height: 1.7; letter-spacing: -0.005em; }
+  .wrap { max-width: 760px; }
+  header.top { padding: 32px 0 14px; }
+  h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.025em; }
+  h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+  h3 { font-size: 18px; font-weight: 750; letter-spacing: -0.01em; margin-bottom: 10px; }
+  .lede { font-size: 16px; line-height: 1.65; margin-bottom: 24px; }
+  .rules-line { gap: 4px 16px; }
+  .rules-line span { background: none; border: 0; padding: 0; font-size: 13px; }
+  .hdr-fb { font-size: 13.5px; font-weight: 700; text-decoration: none; }
+
+  nav.tabs { background: color-mix(in srgb, var(--bg) 94%, transparent); }
+  nav.tabs .wrap { gap: 22px; padding-top: 0; padding-bottom: 0; }
+  nav.tabs a { padding: 13px 0 11px; border-radius: 0; border-bottom: 2px solid transparent; font-size: 15px; }
+  nav.tabs a:hover { background: none; }
+  nav.tabs a[aria-current="page"] { background: none; color: var(--ink); border-bottom-color: var(--ink); }
+  main { padding-top: 28px; }
+
+  .card, .track, .kpi, .way, .fc, .op-grid > div, .fact-inf > div, .split2 > div, .opinion {
+    background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+  .block + .block, .card + .block, .block + .card, .diag-wrap + .block, .intro-grid + .block { margin-top: 48px; }
+  .block > h3:first-child { padding-top: 18px; border-top: 1px solid var(--line); }
+  .src { font-size: 13px; }
+  .tag { background: none !important; border: 1px solid currentColor; border-radius: 3px; font-size: 11px; font-weight: 700; padding: 0 5px; vertical-align: 2px; }
+
+  /* emphasis = left rule */
+  .verdict, .gate, .asks, .op-key, .pdetail .ak, .node-info, .step-detail, .note {
+    background: none; border: 0; border-radius: 0; box-shadow: none; border-left: 3px solid var(--line); padding: 2px 0 2px 16px; }
+  .verdict { border-left: 4px solid var(--stop); padding: 4px 0 4px 18px; }
+  .verdict p { font-size: 21px; line-height: 1.55; letter-spacing: -0.015em; }
+  .gate { border-left-color: var(--stop); margin: 18px 0 28px; font-weight: 600; }
+  .bc-v { background: var(--bg); padding: 0 4px; z-index: 1; }
+  .asks, .op-key, .pdetail .ak { border-left-color: var(--accent); }
+  .note { font-size: 14px; margin-top: 16px; }
+  .step-detail { margin-top: 14px; font-size: 15px; }
+
+  /* KPIs: numbers split by hairlines */
+  .kpis { gap: 0; margin-top: 28px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .kpi { padding: 16px 18px; } .kpi + .kpi { border-left: 1px solid var(--line); } .kpi:first-child { padding-left: 0; }
+  .kpi:hover { background: var(--soft); }
+  .kpi .big { font-size: 34px; letter-spacing: -0.02em; }
+
+  .track + .gate + .track { margin-top: 0; }
+  .track-h b { font-size: 16px; }
+
+  /* lists of links: rows with hairlines */
+  .news { gap: 0; }
+  .news a, .media a { background: none; border: 0; border-radius: 0; border-top: 1px solid var(--line); padding: 12px 0; }
+  .news a:last-child, .media a:last-child { border-bottom: 1px solid var(--line); }
+  .news a:hover, .media a:hover { color: var(--accent); border-color: var(--line); }
+  .media { gap: 0 24px; }
+  .media .k { background: none !important; border: 1px solid currentColor; padding: 0 5px; }
+  .cta { gap: 24px; }
+  .cta a { background: none; border: 0; border-radius: 0; box-shadow: none; border-top: 2px solid var(--ink); padding: 12px 0 0; }
+  .cta a:hover b { color: var(--accent); }
+  .cta .e, .way .e { display: none; }
+
+  /* segmented control -> underline toggles */
+  .seg { background: none; padding: 0; gap: 20px; border-radius: 0; border-bottom: 1px solid var(--line); }
+  .seg button { padding: 8px 0; border-radius: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .seg button[aria-pressed="true"] { background: none; box-shadow: none; color: var(--ink); border-bottom-color: var(--ink); }
+
+  .quote { padding-left: 18px; border-left: 3px solid var(--accent); margin-top: 18px; }
+  .quote::before { display: none; }
+  .quote p { font-size: 17px; }
+
+  /* tables: no frame, rules only */
+  .vs, .matrix, .inc { border: 0; border-radius: 0; background: none; }
+  .vs > div:nth-child(-n+3), .matrix > div:nth-child(-n+3), .inc > div:nth-child(-n+3) { background: none; border-bottom: 1px solid var(--ink); }
+  .vs .rh, .matrix .lv, .inc .who { background: none; padding-left: 0; }
+  .vs .good, .inc .safe { background: none; box-shadow: inset 3px 0 0 var(--ok); }
+  .vs .bad, .inc .cost { background: none; box-shadow: inset 3px 0 0 var(--stop); }
+  .matrix .cell { border-left: 0; }
+
+  /* accordion: hairline rows */
+  details.acc { background: none; border: 0; border-radius: 0; border-top: 1px solid var(--line); margin: 0; }
+  details.acc:last-of-type { border-bottom: 1px solid var(--line); }
+  details.acc summary { padding: 15px 0; }
+  details.acc .num { background: none; width: auto; height: auto; color: var(--muted); font-size: 14px; }
+  details.acc .body { padding: 0 0 18px 24px; font-size: 15.5px; }
+
+  /* controls keep an outline, but a quiet one */
+  .chip { border: 1px solid var(--line); background: none; border-radius: 6px; font-weight: 600; }
+  .chip:hover { border-color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .filters button { background: none; border-radius: 6px; }
+  .year > .y { background: var(--bg); color: var(--ink); border-radius: 0; padding: 4px 0; font-size: 16px; }
+  .ev { border-bottom: 1px solid var(--line); }
+  .pdetail .pt { border-radius: 3px; }
+
+  .ways { gap: 28px; }
+  .way { border-top: 2px solid var(--ink); padding-top: 12px; }
+  .way li { border-top: 1px solid var(--line); }
+  .rules { gap: 0 28px; }
+  .rules li { background: none; border: 0; border-radius: 0; border-top: 1px solid var(--line); padding: 12px 0; }
+  .rules li::before { background: none; color: var(--muted); width: auto; }
+
+  /* opinion tab */
+  .opinion { border-top: 3px solid var(--wait); padding-top: 18px; }
+  .op-flag { background: none; padding: 0; }
+  .op-lead { font-size: 19px; }
+  .op-grid { gap: 24px 32px; }
+  .ch { background: none; border: 0; border-radius: 0; border-left: 3px solid var(--line); padding: 6px 0 6px 16px; }
+  .ch.root { background: none; border-left-color: var(--wait); } .ch.end { background: none; border-left-color: var(--stop); }
+  .ch-arrow { text-align: left; padding-left: 14px; font-size: 13px; }
+  .op-ask { background: none; text-align: left; font-size: 19px; padding: 0; }
+  .op-risk { background: none; border-radius: 0; border-top: 1px solid var(--line); padding: 16px 0 0; margin-top: 24px; }
+  .fact-inf { gap: 20px 28px; }
+  .fact-inf .k, .k-f, .k-i { background: none !important; border: 1px solid currentColor; }
+
+  /* intro tab */
+  .fc { border-left: 3px solid var(--line); padding: 4px 0 4px 16px; }
+  .fc.design { background: none; border-left-color: var(--pri); } .fc.pfv { background: none; border-left-color: var(--stop); }
+  .fc.next { background: none; border-left-color: var(--accent); }
+  .fc-ar { padding-left: 19px; }
+  .lu-bar, .lu-bar i { border-radius: 0 2px 2px 0; }
+
+  /* diagrams: thinner strokes, lighter fills */
+  svg .box, svg .box-pub, svg .box-pri, svg .box-stop, svg .m-blk, svg .m-park, svg .m-conv { stroke-width: 1; }
+  svg .box-pub { fill: color-mix(in srgb, var(--accent-bg) 55%, var(--bg)); }
+  svg .box-pri { fill: color-mix(in srgb, var(--pri-bg) 55%, var(--bg)); }
+  svg .box-stop { fill: color-mix(in srgb, var(--stop-bg) 70%, var(--bg)); stroke-width: 1.5; }
+  svg .box-frame { fill: none; stroke-width: 1; }
+  svg rect { rx: 4px; }
+
+  .pager { margin-top: 48px; padding-top: 18px; }
+  .pager a { background: none; border: 0; border-radius: 0; padding: 4px 0; font-size: 16px; }
+  .pager a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .why-all { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .fb { margin: 40px 0 0; font-size: 14.5px; color: var(--muted); }
+  .fb a { font-weight: 700; }
+  .totop { box-shadow: none; }
+
+  /* B/C: what it measures */
+  .measure { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; margin: 16px 0 12px; }
+  .measure h4 { margin: 0 0 6px; font-size: 15px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+  .measure ul { margin: 0; padding-left: 18px; font-size: 15px; } .measure li { margin: 6px 0; }
+  .measure .out h4 { border-bottom-color: var(--muted); color: var(--muted); }
+
+  /* FOI request text */
+  pre.foi { white-space: pre-wrap; font: inherit; font-size: 14.5px; line-height: 1.7; margin: 12px 0; padding: 2px 0 2px 16px; border-left: 3px solid var(--line); }
+  .copy { border: 1px solid var(--ink); background: none; border-radius: 6px; padding: 7px 14px; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .copy:hover { background: var(--ink); color: var(--bg); }
+
+  @media (max-width: 640px) {
+    h1 { font-size: 25px; } h2 { font-size: 22px; }
+    .kpi:nth-child(2) { border-left: 0; padding-left: 0; } .kpis .kpi:first-child { border-bottom: 1px solid var(--line); }
+    .measure { grid-template-columns: 1fr; }
+    nav.tabs .wrap { gap: 18px; }
+  }
 </style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
 <header class="top"><div class="wrap">
-  <div class="title-row"><h1>백현마이스역 현황판</h1><span class="updated">마지막 정리 2026-11-27</span></div>
+  <div class="title-row"><h1>백현마이스역 현황판</h1><span class="updated">마지막 정리 2026-11-28 · <a class="hdr-fb" href="https://docs.google.com/forms/d/e/1FAIpQLSd3z6sOyNKzGtuAcLlylGuvlAkEB_RtoGAPsivegQfbfu1I4w/viewform" target="_blank" rel="noopener">의견 보내기 ↗</a></span></div>
   <div class="rules-line"><span>📰 기사·시 발표·회의록만 근거</span><span>🗣️ 주장은 누가 했는지 표시</span><span>💬 카톡 내용은 싣지 않음</span></div>
 </div></header>
 
@@ -662,6 +823,27 @@
   </div>
 
   <div class="block">
+    <h3>B/C는 무엇을 재나</h3>
+    <p style="margin:0">B/C는 MICE 사업이 잘될지를 재는 숫자가 아닙니다. 역을 하나 더 놓았을 때 <b>철도 이용자 전체가 얻는 시간·비용 이득</b>을 공사비와 견줍니다. 그래서 "6조 원짜리 MICE에 역이 없으면 손해"라는 직관과 숫자가 어긋납니다.</p>
+    <div class="measure">
+      <div><h4>계산에 들어가는 것</h4><ul>
+        <li>역 덕분에 아끼는 시간. 비교 기준은 "역이 없어도 판교역(약 1.3km)·정자역(약 1.8km)에서 셔틀·도보로 온다"입니다. 그래서 방문객 수가 아니라 아끼는 몇 분이 편익이 됩니다. <span class="tag t-an">해석</span></li>
+        <li>판교·정자역에서 옮겨 오는 이용자는 새 편익으로 치지 않습니다.</li>
+        <li>신분당선을 그냥 지나가던 승객이 정차 때문에 잃는 시간. 지침은 이것을 <b>손실(음의 편익)</b>로 넣게 합니다.</li>
+        <li>운행 중인 깊은 터널을 넓히는 공사비. 경사갱 포함 여부로 0.81과 0.85가 갈립니다.</li>
+        <li>확정된 계획의 수요. 아레나처럼 정해지지 않은 계획은 시나리오에만 들어갑니다.</li>
+      </ul></div>
+      <div class="out"><h4>계산에 들어가지 않는 것</h4><ul>
+        <li>역이 있어야 유치할 수 있는 대형 행사, 컨벤션 경쟁력</li>
+        <li>토지 가치, 6조 원 사업의 성패</li>
+        <li>행사 날 몰리는 순간 수요. 연평균으로 계산하면 평평하게 깎입니다. <span class="tag t-an">해석</span></li>
+      </ul></div>
+    </div>
+    <p style="margin:0">역이 없어서 생기는 MICE 쪽 손실은 PFV와 시가 떠안고, 철도 계산표에는 나타나지 않습니다. 그래서 현실적인 길은 수요를 <b>확정 계획</b>으로 만드는 것입니다. PFV 설계에 역 연계와 아레나·업무 인구를 확정해 넣고, 분당재건축 2차를 반영하는 것입니다.</p>
+    <div class="src"><a href="https://www.codil.or.kr/filebank/files/202209/helpdesk/BBS_202209061151471492.pdf?atchFileId=FILE_000000000009664&fileSn=1">교통시설 투자평가지침</a> · <a href="https://www.sncouncil.go.kr/record/recordView.do?key=8cf059bdcc88859fb69b4ef380245437063815280588b26de3eba49c5b628b232a05846b1c95a859">시의회 회의록 2026-10-30</a> · 편익 항목별 금액, 통과 승객 수, 사업비 내역은 공개되지 않았습니다 → <a href="#foi">정보공개청구 문안</a></div>
+  </div>
+
+  <div class="block">
     <h3>나란히 놓고 보면</h3>
     <div class="vs">
       <div></div><div>판교동역</div><div>백현마이스역</div>
@@ -766,6 +948,26 @@
       </ul></div>
   </div>
   <div class="note">번호 출처: <a href="https://m.snvision.seongnam.go.kr/a.html?sc=sc59&uid=21878">비전성남 2025-11</a>(담당 부서), <a href="https://www.seongnam.go.kr/cn26102001">성남시 콜센터</a>, <a href="https://www.seongnam.go.kr/mayor/ma-cn040101">바로문자</a>, <a href="https://www.kr.or.kr/">국가철도공단</a>. 부서는 바뀔 수 있으니 콜센터에서 다시 확인하세요. 정보공개청구는 한 사람이 대표로 하고 결과를 공유하면 행정력이 덜 듭니다. 요청할 만한 문서: 조사 정지 통보 공문(2026-02), 재개 조건과 일정, 교통영향평가 변경 현황.</div>
+
+  <div class="block" id="foi">
+    <h3>정보공개청구 문안</h3>
+    <p style="margin:0"><a href="https://www.open.go.kr">open.go.kr</a>에서 청구 기관을 <b>경기도 성남시</b>로 고르고 아래 내용을 붙여 넣습니다. 한 사람이 대표로 청구하고 결과를 공유하면 행정력이 덜 듭니다.</p>
+    <pre class="foi" id="foi-text">백현마이스역 신설 타당성 조사 용역의 경제성 분석 자료 공개를 요청합니다.
+
+1. 경제성(B/C) 분석의 편익 항목별 금액
+   - 신규 이용 수요에 따른 편익
+   - 기존 역(판교역·정자역)에서 옮겨 오는 수요를 처리한 방식
+   - 신분당선 통과 이용자의 정차시간 증가에 따른 음(-)의 편익
+2. 위 분석에 적용한 통과 이용자 수와 정차시간 가정
+3. 총사업비 산정 내역, 경사갱 포함·제외 안별 사업비와 B/C
+4. 기본 분석(교통영향평가 기준)과 시나리오(사업자 제출 활동인구)에 적용한 활동인구 수치, 행사일 첨두 수요의 반영 방법
+5. 2026년 2월 용역 일시정지 관련 공문과 재개 조건·일정을 정한 문서
+6. 분당재건축 2차 선도지구(파크타운 등) 수요 반영과 관련해 작성된 검토 문서
+
+공개 방법: 전자파일(정보통신망)</pre>
+    <button class="copy" type="button" data-copy="foi-text">문안 복사</button>
+    <div class="src">진행 중인 용역 자료는 "의사결정 과정에 있는 사항"(정보공개법 제9조 제1항 제5호)을 이유로 비공개될 수 있습니다. 그러면 공개 가능한 부분만이라도 공개해 달라고 하거나, 결정 통지를 받은 날부터 30일 안에 이의신청할 수 있습니다.</div>
+  </div>
 
   <div class="block">
     <h3>직접 보는 1차 자료</h3>
@@ -1102,6 +1304,21 @@
     if (target && target !== panel) target.scrollIntoView();
     else window.scrollTo({ top: Math.min(window.scrollY, $('header.top').offsetHeight), behavior: 'instant' });
   };
+  /* ── 탭별 의견 링크: Form의 "어느 부분" 항목을 탭 이름으로 미리 채운다 ── */
+  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSd3z6sOyNKzGtuAcLlylGuvlAkEB_RtoGAPsivegQfbfu1I4w/viewform';
+  panels.forEach(p => {
+    const pg = p.querySelector('.pager'); if (!pg) return;
+    const fb = document.createElement('p'); fb.className = 'fb';
+    fb.innerHTML = `틀린 내용이나 빠진 근거가 있나요? <a target="_blank" rel="noopener" href="${FORM}?usp=pp_url&entry.1139913159=${encodeURIComponent(p.dataset.title)}">이 탭에 의견 보내기 ↗</a>`;
+    pg.before(fb);
+  });
+  $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const t = document.getElementById(b.dataset.copy).textContent;
+    try { await navigator.clipboard.writeText(t); b.textContent = '복사했습니다'; }
+    catch (e) { b.textContent = '복사 실패 — 직접 선택해 주세요'; }
+    setTimeout(() => { b.textContent = '문안 복사'; }, 2000);
+  }));
+
   addEventListener('hashchange', route);
   route();
 
