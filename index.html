@@ -315,11 +315,11 @@
   svg .m-lab { font-size: 9.5px; fill: var(--muted); }
   svg .m-lab2 { font-size: 11px; fill: var(--ink); }
   svg .m-b { font-weight: 800; } svg .m-red { fill: var(--stop); } svg .m-blue { fill: var(--accent); }
-  .lu-row { display: grid; grid-template-columns: 84px 1fr 52px; gap: 8px; align-items: center; font-size: 13px; margin: 5px 0; }
+  .lu-row { display: grid; grid-template-columns: 6.4em minmax(40px, 1fr) 3.6em; gap: 8px; align-items: center; font-size: 13px; margin: 5px 0; }
   .lu-bar { height: 12px; background: var(--soft); border-radius: 0 4px 4px 0; position: relative; }
   .lu-bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 0 4px 4px 0; }
   .lu-row.hl .lu-bar i { background: var(--stop); } .lu-row.hl { font-weight: 800; }
-  .lu-row .pc { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .lu-row .pc { white-space: nowrap; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
   .firms { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 14px; align-items: start; }
   .firm-chain { display: grid; }
   .fc { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
@@ -1086,7 +1086,7 @@
   const LU = [['공원', 77967.4], ['전시컨벤션', 35218.3, 1], ['복합업무', 25770.3], ['도로', 20397.8], ['업무시설2', 17383.4], ['업무시설1', 14571.4], ['관광·숙박', 9726.9], ['녹지', 2915.6], ['주차장', 1300.3], ['보행자도로', 1098.8]];
   const LUT = LU.reduce((a, r) => a + r[1], 0), LUM = LU[0][1];
   $('#landuse').innerHTML = LU.map(([n, v, hl]) => `<div class="lu-row${hl ? ' hl' : ''}" title="${v.toLocaleString('ko-KR')}㎡"><span>${n}</span><span class="lu-bar"><i style="width:${(v / LUM * 100).toFixed(1)}%"></i></span><span class="pc">${(v / LUT * 100).toFixed(1)}%</span></div>`).join('') +
-    `<div class="lu-row" style="border-top:1px solid var(--line);padding-top:6px"><span>합계</span><span></span><span class="pc">${Math.round(LUT).toLocaleString('ko-KR')}㎡</span></div>`;
+    `<div style="display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:6px;margin-top:5px;font-size:13px"><span>합계</span><span class="pc" style="white-space:nowrap;color:var(--muted)">${Math.round(LUT).toLocaleString('ko-KR')}㎡</span></div>`;
 
   /* ── 탭 이동 (주소창 #으로 기억, 뒤로가기 지원) ── */
   const panels = $$('.panel'), tabs = $$('#tabbar a');
