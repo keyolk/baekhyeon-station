@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="ko" data-theme="light">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>백현마이스역 현황판</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -355,6 +356,11 @@
   .rules-line { gap: 4px 16px; }
   .rules-line span { background: none; border: 0; padding: 0; font-size: 13px; }
   .hdr-fb { font-size: 13.5px; font-weight: 700; text-decoration: none; }
+  :root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }
+  .theme { display: inline-flex; gap: 10px; margin-left: 10px; vertical-align: 1px; }
+  .theme button { border: 0; background: none; padding: 2px 0; font-size: 12.5px; color: var(--muted); cursor: pointer; border-bottom: 1.5px solid transparent; }
+  .theme button:hover { color: var(--ink); }
+  .theme button[aria-pressed="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
 
   nav.tabs { background: color-mix(in srgb, var(--bg) 94%, transparent); }
   nav.tabs .wrap { gap: 22px; padding-top: 0; padding-bottom: 0; }
@@ -500,7 +506,7 @@
 <body>
 <script>document.documentElement.classList.add('js')</script>
 <header class="top"><div class="wrap">
-  <div class="title-row"><h1>백현마이스역 현황판</h1><span class="updated">마지막 정리 2026-11-28 · <a class="hdr-fb" href="https://docs.google.com/forms/d/e/1FAIpQLSd3z6sOyNKzGtuAcLlylGuvlAkEB_RtoGAPsivegQfbfu1I4w/viewform" target="_blank" rel="noopener">의견 보내기 ↗</a></span></div>
+  <div class="title-row"><h1>백현마이스역 현황판</h1><span class="updated">마지막 정리 2026-11-28 · <a class="hdr-fb" href="https://docs.google.com/forms/d/e/1FAIpQLSd3z6sOyNKzGtuAcLlylGuvlAkEB_RtoGAPsivegQfbfu1I4w/viewform" target="_blank" rel="noopener">의견 보내기 ↗</a><span class="theme" role="group" aria-label="화면 테마"><button type="button" data-theme-set="system">시스템</button><button type="button" data-theme-set="light">밝게</button><button type="button" data-theme-set="dark">어둡게</button></span></span></div>
   <div class="rules-line"><span>📰 기사·시 발표·회의록만 근거</span><span>🗣️ 주장은 누가 했는지 표시</span><span>🔗 항목마다 출처 링크</span></div>
 </div></header>
 
@@ -1308,6 +1314,22 @@
     try { await navigator.clipboard.writeText(t); b.textContent = '복사했습니다'; }
     catch (e) { b.textContent = '복사 실패 — 직접 선택해 주세요'; }
     setTimeout(() => { b.textContent = '문안 복사'; }, 2000);
+  }));
+
+  /* ── 테마: system(기기 설정) / light / dark ── */
+  const themeBtns = $$('[data-theme-set]');
+  const applyTheme = (t) => {
+    if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    else { delete document.documentElement.dataset.theme; t = 'system'; }
+    themeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeSet === t)));
+  };
+  let savedTheme = 'system';
+  try { savedTheme = localStorage.getItem('theme') || 'system'; } catch (e) {}
+  applyTheme(savedTheme);
+  themeBtns.forEach(b => b.addEventListener('click', () => {
+    const t = b.dataset.themeSet;
+    try { if (t === 'system') localStorage.removeItem('theme'); else localStorage.setItem('theme', t); } catch (e) {}
+    applyTheme(t);
   }));
 
   addEventListener('hashchange', route);
